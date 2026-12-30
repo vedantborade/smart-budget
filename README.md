@@ -1,4 +1,6 @@
 # Smart Student Expense & Budget Management System
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=flat-square)](https://vedantborade.github.io/smart-budget/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 ### *A Design Thinking & Student Innovation Project for the Financial Services Sector*
 
 ---
