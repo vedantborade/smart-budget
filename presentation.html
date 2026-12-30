@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentation: Smart Student Expense & Budget Management System</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #e0e7ff;
+      --accent: #06b6d4;
+      --accent-warm: #f59e0b;
+      --bg-slide: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #020617;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Top Control Bar */
+    .deck-topbar {
+      height: 56px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 100;
+    }
+
+    .deck-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .badge-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(79, 70, 229, 0.25);
+      border: 1px solid var(--primary);
+      color: #a5b4fc;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-ctrl {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-ctrl:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .slide-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #38bdf8;
+      padding: 0 0.5rem;
+    }
+
+    /* Presentation Slide Stage */
+    .deck-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .slide-viewport {
+      width: 100%;
+      max-width: 1180px;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 80% 20%, #1e1b4b 0%, var(--bg-slide) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(79, 70, 229, 0.15);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      padding: 3rem 3.5rem;
+      animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: scale(0.98) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Slide Content Layouts */
+    .slide-header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .slide-num-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .slide-heading {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #67e8f9, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-subheading {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-top: 0.35rem;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Slide 1: Hero Title Slide */
+    .title-slide-layout {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+    }
+
+    .title-icon-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.5);
+    }
+
+    .title-main {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      max-width: 900px;
+    }
+
+    .title-tagline {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      max-width: 750px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .title-meta-grid {
+      display: flex;
+      gap: 2rem;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 2rem;
+    }
+
+    .meta-box {
+      text-align: left;
+    }
+    .meta-box span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      font-weight: 700;
+    }
+    .meta-box strong {
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      transition: all 0.2s;
+    }
+    .feature-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .bg-indigo { background: rgba(79, 70, 229, 0.25); color: #818cf8; }
+    .bg-emerald { background: rgba(16, 185, 129, 0.25); color: #34d399; }
+    .bg-amber { background: rgba(245, 158, 11, 0.25); color: #fbbf24; }
+    .bg-cyan { background: rgba(6, 182, 212, 0.25); color: #38bdf8; }
+    .bg-rose { background: rgba(239, 68, 68, 0.25); color: #f87171; }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .card-list li {
+      position: relative;
+      padding-left: 1.1rem;
+    }
+    .card-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Diagram Block View */
+    .arch-diagram-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #38bdf8;
+      line-height: 1.45;
+      overflow-x: auto;
+    }
+
+    /* 5-Stages Timeline */
+    .dt-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+    }
+
+    .dt-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      position: relative;
+    }
+    .dt-step .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin: 0 auto 0.5rem;
+    }
+    .dt-step h4 {
+      font-size: 0.92rem;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+    .dt-step p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Bottom Navigation / Progress Bar */
+    .deck-bottombar {
+      height: 50px;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+    }
+
+    .nav-hints {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .nav-hints kbd {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #38bdf8;
+      font-family: monospace;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 350px;
+      height: 5px;
+      background: var(--bg-card);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 0 1.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* Slide hidden / active */
+    .slide {
+      display: none;
+      height: 100%;
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        overflow: visible;
+        background: #ffffff;
+        color: #000;
+      }
+      .deck-topbar, .deck-bottombar {
+        display: none !important;
+      }
+      .slide-viewport {
+        page-break-after: always;
+        border: none;
+        box-shadow: none;
+        background: #ffffff;
+        color: #000;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: auto;
+        padding: 2rem;
+      }
+      .slide {
+        display: flex !important;
+      }
+      .feature-card, .dt-step, .arch-diagram-box {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+        color: #000;
+      }
+      .feature-card h3, .dt-step h4 {
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Control Bar -->
+  <header class="deck-topbar">
+    <div class="deck-title">
+      <i class="fa-solid fa-wallet text-indigo"></i>
+      <span>SmartBudget Presentation Deck</span>
+      <span class="badge-tag">Design Thinking Viva</span>
+    </div>
+
+    <div class="deck-controls">
+      <button class="btn-ctrl" id="prev-btn" title="Previous Slide (Left Arrow)">
+        <i class="fa-solid fa-chevron-left"></i> Prev
+      </button>
+      <span class="slide-counter" id="slide-num-display">01 / 10</span>
+      <button class="btn-ctrl" id="next-btn" title="Next Slide (Right Arrow / Space)">
+        Next <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <button class="btn-ctrl" id="fullscreen-btn" title="Toggle Fullscreen (F)">
+        <i class="fa-solid fa-expand"></i> Fullscreen
+      </button>
+      <a href="index.html" class="btn-ctrl" target="_blank" title="Launch Live Web App">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live App
+      </a>
+    </div>
+  </header>
+
+  <!-- Slide Stage -->
+  <main class="deck-stage">
+    <div class="slide-viewport" id="slide-viewport">
+      
+      <!-- ============================================================ -->
+      <!-- SLIDE 1: TITLE -->
+      <!-- ============================================================ -->
+      <section class="slide active" data-index="1">
+        <div class="title-slide-layout">
+          <div class="title-icon-badge">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h1 class="title-main">
+            Smart Student Expense & <br>
+            <span class="gradient-text">Budget Management System</span>
+          </h1>
+          <p class="title-tagline">
+            A Design Thinking & Fintech Innovation Prototype for the Tertiary Education Sector
+          </p>
+          <div class="title-meta-grid">
+            <div class="meta-box">
+              <span>Domain</span>
+              <strong>Financial Services / FinTech</strong>
+            </div>
+            <div class="meta-box">
+              <span>Target User</span>
+              <strong>College / University Students</strong>
+            </div>
+            <div class="meta-box">
+              <span>Framework</span>
+              <strong>5-Stage Design Thinking</strong>
+            </div>
+            <div class="meta-box">
+              <span>Tech Stack</span>
+              <strong>HTML5 • CSS3 • JS • Chart.js</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 2: PROBLEM STATEMENT -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 02 • Context & Problem</span>
+            <h2 class="slide-heading">The Student Financial Dilemma</h2>
+          </div>
+          <p class="slide-subheading">Why do tertiary students struggle to maintain their monthly allowance?</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="feature-card">
+              <div class="card-icon bg-rose"><i class="fa-solid fa-receipt"></i></div>
+              <h3>Untracked Micro-Spends</h3>
+              <p>Daily small purchases (canteen snacks, auto rides, UPI teas, coffee) accumulate rapidly and go unmonitored until funds deplete.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-amber"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <h3>Mid-Month Budget Crisis</h3>
+              <p>Students face high financial stress in the 3rd and 4th weeks of the month due to lack of a proactive warning system.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-indigo"><i class="fa-solid fa-ban"></i></div>
+              <h3>App Complexity Barrier</h3>
+              <p>Traditional accounting apps use double-entry bookkeeping and complex jargon, discouraging frequent daily student logging.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 3: PROPOSED SOLUTION -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 03 • Proposed Solution</span>
+            <h2 class="slide-heading">SmartBudget: The Student-First FinTech Aid</h2>
+          </div>
+          <p class="slide-subheading">A zero-friction, client-side digital budgeting assistant built for simplicity & speed.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="feature-card">
+              <div class="card-icon bg-cyan"><i class="fa-solid fa-bolt"></i></div>
+              <h3>10-Second Expense Logging</h3>
+              <ul class="card-list">
+                <li>Predefined student categories (Food, Transit, Books, etc.).</li>
+                <li>Quick title chips & increment buttons (+₹50, +₹100, +₹500).</li>
+                <li>Instant field validation with zero reload delay.</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-emerald"><i class="fa-solid fa-brain"></i></div>
+              <h3>Smart Proactive Guidance</h3>
+              <ul class="card-list">
+                <li>Rule-based visual warnings (<50%, 50-80%, >80%, >100%).</li>
+                <li>Contextual student saving suggestions (meal prep, transit pass).</li>
+                <li>Instant 1-Click Demo Data for presentation reliability.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 4: DESIGN THINKING METHODOLOGY -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 04 • Methodology</span>
+            <h2 class="slide-heading">5-Stage Design Thinking Framework</h2>
+          </div>
+          <p class="slide-subheading">Iterative human-centric design process applied to financial services.</p>
+        </div>
+        <div class="slide-body">
+          <div class="dt-timeline">
+            <div class="dt-step">
+              <div class="step-num">1</div>
+              <h4>Empathize</h4>
+              <p>Understood student cashflow, allowance anxiety, and micro-payment habits.</p>
+            </div>
+            <div class="dt-step">
+              <div class="step-num">2</div>
+              <h4>Define</h4>
+              <p>Formulated HMW question: <em>"How might we help students prevent mid-month deficit?"</em></p>
+            </div>
+            <div class="dt-step">
+              <div class="step-num">3</div>
+              <h4>Ideate</h4>
+              <p>Brainstormed rule-based alerts, category heuristics, and local-first architecture.</p>
+            </div>
+            <div class="dt-step">
+              <div class="step-num">4</div>
+              <h4>Prototype</h4>
+              <p>Built responsive, fintech-styled SPA with Chart.js and LocalStorage.</p>
+            </div>
+            <div class="dt-step">
+              <div class="step-num">5</div>
+              <h4>Test</h4>
+              <p>Evaluated with standard ₹10k budget & 6 categorized student transactions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 5: SYSTEM ARCHITECTURE -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 05 • System Design</span>
+            <h2 class="slide-heading">Lightweight 3-Tier Architecture</h2>
+          </div>
+          <p class="slide-subheading">Client-side, privacy-focused, offline-first engineering model.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="arch-diagram-box">
+┌──────────────────────────────────────────────┐
+│         1. PRESENTATION LAYER (UI)           │
+│  • HTML5 Semantic SPA Layout                 │
+│  • CSS3 Fintech Design System (Dark/Light)   │
+│  • Chart.js Interactive Visualizations       │
+└──────────────────────┬───────────────────────┘
+                       │ User Actions
+                       ▼
+┌──────────────────────────────────────────────┐
+│        2. APPLICATION LOGIC ENGINE           │
+│  • Vanilla JavaScript (ES6+ State Manager)   │
+│  • Budget Math & Utilization Calculations    │
+│  • Rule-Based Alert & Saving Heuristics      │
+└──────────────────────┬───────────────────────┘
+                       │ JSON CRUD
+                       ▼
+┌──────────────────────────────────────────────┐
+│           3. DATA STORAGE LAYER              │
+│  • Browser LocalStorage API (Offline Ready)  │
+│  • CSV / JSON Backup & Export Tools          │
+└──────────────────────────────────────────────┘
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-indigo"><i class="fa-solid fa-microchip"></i></div>
+              <h3>Architectural Advantages</h3>
+              <ul class="card-list">
+                <li><strong>100% Client-Side:</strong> Works completely offline without server latency.</li>
+                <li><strong>Zero Data Privacy Risk:</strong> Student financial data never leaves the device.</li>
+                <li><strong>Instant Startup:</strong> No database setup required for viva demonstration.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 6: CORE MODULES -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 06 • Features</span>
+            <h2 class="slide-heading">Application Modules & Capabilities</h2>
+          </div>
+          <p class="slide-subheading">Everything a university student needs to stay financially disciplined.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="feature-card">
+              <div class="card-icon bg-indigo"><i class="fa-solid fa-chart-pie"></i></div>
+              <h3>Dashboard</h3>
+              <p>4 KPI cards, budget health bar, Doughnut breakdown, Bar comparisons, and top suggestions.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-emerald"><i class="fa-solid fa-circle-plus"></i></div>
+              <h3>Expense Log</h3>
+              <p>8 lifestyle categories, payment modes (UPI/Cash/Card), date picker, and quick tag chips.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-cyan"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <h3>History & CSV</h3>
+              <p>Live search, category filters, date filters, 4-way sorting, delete modal, and CSV export.</p>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-amber"><i class="fa-solid fa-chart-simple"></i></div>
+              <h3>Analytics</h3>
+              <p>Utilization metrics, burn rate, category share table, and Student Financial Health Score.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 7: SMART WARNINGS & SUGGESTIONS -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 07 • Intelligence & Alerts</span>
+            <h2 class="slide-heading">Proactive Spending Alerts & Student Tips</h2>
+          </div>
+          <p class="slide-subheading">Decision-support algorithms and multi-channel notification architecture.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="feature-card">
+              <div class="card-icon bg-amber"><i class="fa-solid fa-bell"></i></div>
+              <h3>4-Tier Threshold Alert Engine</h3>
+              <ul class="card-list">
+                <li><strong>&lt; 50%:</strong> <span style="color:#34d399">Healthy</span> — <em>"Balanced pace."</em></li>
+                <li><strong>50%–80%:</strong> <span style="color:#fbbf24">Caution</span> — <em>"Halfway mark alert."</em></li>
+                <li><strong>80%–100%:</strong> <span style="color:#f97316">Warning</span> — <em>"High usage zone."</em></li>
+                <li><strong>&gt; 100%:</strong> <span style="color:#f87171">Danger</span> — <em>"Critical budget deficit alert!"</em></li>
+                <li><strong>Large Spike:</strong> Triggered on single transaction &gt;30% of monthly ceiling.</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-cyan"><i class="fa-solid fa-bolt-lightning"></i></div>
+              <h3>Automated SMS & WhatsApp Alert Suite</h3>
+              <ul class="card-list">
+                <li><strong>100% Fully Automatic:</strong> Zero manual prompts; instant proactive WhatsApp & SMS alerts automatically triggered at 50%, 80%, and 100% budget breaches.</li>
+                <li><strong>Telecom Carrier SMS Engine:</strong> Integrated SMS simulation & Webhook API support with dynamic delivery banners.</li>
+                <li><strong>Native Browser Push API:</strong> Desktop & mobile OS system notifications.</li>
+                <li><strong>Web Audio Synthesizer:</strong> Offline dual-tone acoustic warning frequencies and cellular chime.</li>
+                <li><strong>Audit History Log:</strong> Real-time logging of all automated dispatches with timestamps and delivery confirmation.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 8: SYSTEM ALGORITHM -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 08 • Logic & Flow</span>
+            <h2 class="slide-heading">Core Execution Algorithm</h2>
+          </div>
+          <p class="slide-subheading">Step-by-step mathematical calculation & rule evaluation engine.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="arch-diagram-box" style="font-size: 0.72rem;">
+1. START & Load State from LocalStorage.
+2. Read User Monthly Budget (B) & Current Month (M).
+3. If new Expense (E) added:
+   Validate (Amount > 0 and Title != null).
+   Append E to Expenses list; Save to LocalStorage.
+4. Total_Spent = Sum(E.amount WHERE E.month == M).
+5. Remaining = B - Total_Spent.
+6. Usage_Pct = (Total_Spent / B) * 100.
+7. Evaluate Rule Warning:
+   IF Usage_Pct < 50%  -> Safe (Green)
+   ELSE IF <= 80%      -> Caution (Yellow)
+   ELSE IF <= 100%     -> Warning (Orange)
+   ELSE                -> Danger Overspent (Red)
+8. Evaluate Highest Spending Category -> Trigger Saving Tip.
+9. Render KPI Cards, Chart.js Doughnut & Bar graphs.
+10. STOP.
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-emerald"><i class="fa-solid fa-calculator"></i></div>
+              <h3>Key Math Formulas</h3>
+              <div style="background: rgba(0,0,0,0.3); padding: 0.85rem; border-radius: 8px; margin-top: 0.5rem; font-family: monospace; font-size: 0.85rem; color: #a5b4fc;">
+                Remaining = Budget - Total Spent<br><br>
+                Utilization % = (Total Spent / Budget) * 100<br><br>
+                Avg / Txn = Total Spent / Txn Count
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 9: DEMO & RESULTS -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 09 • Test & Demonstration</span>
+            <h2 class="slide-heading">Standard Student Test Scenario</h2>
+          </div>
+          <p class="slide-subheading">Evaluation with realistic undergraduate expense distribution.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="feature-card text-center" style="border-top: 4px solid #6366f1;">
+              <span style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Monthly Budget</span>
+              <h2 style="font-size: 1.6rem; color: #fff; margin: 0.25rem 0;">₹10,000</h2>
+              <span style="font-size: 0.75rem; color: #818cf8;">Configured Target</span>
+            </div>
+
+            <div class="feature-card text-center" style="border-top: 4px solid #ef4444;">
+              <span style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Total Spent</span>
+              <h2 style="font-size: 1.6rem; color: #f87171; margin: 0.25rem 0;">₹6,750</h2>
+              <span style="font-size: 0.75rem; color: #94a3b8;">Across 6 Categories</span>
+            </div>
+
+            <div class="feature-card text-center" style="border-top: 4px solid #10b981;">
+              <span style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Remaining</span>
+              <h2 style="font-size: 1.6rem; color: #34d399; margin: 0.25rem 0;">₹3,250</h2>
+              <span style="font-size: 0.75rem; color: #34d399;">Safe Headroom</span>
+            </div>
+
+            <div class="feature-card text-center" style="border-top: 4px solid #f59e0b;">
+              <span style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Utilization</span>
+              <h2 style="font-size: 1.6rem; color: #fbbf24; margin: 0.25rem 0;">67.5%</h2>
+              <span style="font-size: 0.75rem; color: #fbbf24;">Moderate Caution</span>
+            </div>
+          </div>
+
+          <div class="feature-card mt-3" style="background: rgba(79,70,229,0.1); border-color: var(--primary);">
+            <p style="font-size: 0.85rem; color: #cbd5e1;">
+              <strong>Test Validation Result:</strong> The system accurately categorized food (₹2,000), transit (₹1,200), education (₹1,500), entertainment (₹800), shopping (₹750), and bills (₹500), automatically triggering the Food saving suggestion and 67.5% Caution alert.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 10: CONCLUSION & VIVA Q&A -->
+      <!-- ============================================================ -->
+      <section class="slide" data-index="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-num-pill">Slide 10 • Conclusion</span>
+            <h2 class="slide-heading">Summary & Viva Q&A</h2>
+          </div>
+          <p class="slide-subheading">Key innovations, sector impact, and future enhancements.</p>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="feature-card">
+              <div class="card-icon bg-emerald"><i class="fa-solid fa-trophy"></i></div>
+              <h3>Project Highlights</h3>
+              <ul class="card-list">
+                <li>Demonstrated end-to-end 5-stage Design Thinking process.</li>
+                <li>Zero-friction student logging with proactive financial aids.</li>
+                <li>Offline resilience with 100% private LocalStorage storage.</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="card-icon bg-indigo"><i class="fa-solid fa-comments"></i></div>
+              <h3>Ready for Demonstration</h3>
+              <p style="margin-bottom: 0.75rem; color: #cbd5e1;">
+                Thank you! We welcome questions and will now proceed to the live demonstration of the web application.
+              </p>
+              <a href="index.html" target="_blank" class="btn-ctrl" style="background: var(--primary); border: none; font-weight: 700;">
+                <i class="fa-solid fa-play"></i> Launch Live Prototype
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="deck-bottombar">
+    <div class="nav-hints">
+      Use <kbd>◀</kbd> <kbd>▶</kbd> or <kbd>Space</kbd> to navigate • Press <kbd>F</kbd> for Fullscreen
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+    </div>
+
+    <div style="font-size: 0.75rem; color: var(--text-muted);">
+      Smart Student Expense & Budget Management System
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 10;
+
+    const slides = document.querySelectorAll('.slide');
+    const slideNumDisplay = document.getElementById('slide-num-display');
+    const progressFill = document.getElementById('progress-fill');
+
+    function goToSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+
+      currentSlide = index;
+
+      slides.forEach(slide => {
+        const slideIdx = parseInt(slide.dataset.index, 10);
+        slide.classList.toggle('active', slideIdx === currentSlide);
+      });
+
+      // Update counters
+      slideNumDisplay.textContent = `${String(currentSlide).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      progressFill.style.width = `${(currentSlide / totalSlides) * 100}%`;
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => goToSlide(currentSlide - 1));
+    document.getElementById('next-btn').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+  </script>
+</body>
+</html>
